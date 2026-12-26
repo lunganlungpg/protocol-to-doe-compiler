@@ -1,0 +1,21 @@
+I read:
+  2 greenhouses
+  6 benches in each greenhouse
+  4 pots in each bench
+  variety with 4 levels (variety 1, variety 2, variety 3, variety 4), assigned to pots
+  irrigation with 3 levels (irrigation 1, irrigation 2, irrigation 3), assigned to benches
+Skeleton analysis of variance:
+  greenhouse                          1
+      residual                        1
+  bench                              10
+      irrigation                      2
+      residual                        8
+  pot                                36
+      variety                         3
+      variety:irrigation              6
+      residual                       27
+Model:
+  y ~ irrigation * variety + (1 | greenhouse) + (1 | greenhouse:bench)
+  aov(y ~ irrigation * variety + Error(greenhouse/bench))
+Findings:
+  note: the replicates of irrigation are benches, not pots

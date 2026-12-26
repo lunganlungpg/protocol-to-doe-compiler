@@ -1,0 +1,61 @@
+set,result,text
+tuned,right,We compare 4 varieties and 3 irrigation levels. There are 2 greenhouses with 6 benches each. Each bench holds 4 pots. Irrigation can only be changed for whole benches. Varieties are randomised to pots within benches.
+tuned,right,"Temperature (18, 26 C) is set per growth chamber. There are 2 growth chambers. Each chamber holds 20 pots."
+tuned,right,We test 6 fertilisers in 4 blocks of 6 plots. We harvest 3 plants from each plot.
+tuned,right,"24 pots on 6 benches. Nitrogen at 0, 50 and 100 kg. Nitrogen is applied to whole benches. Cultivar (A, B). Each pot gets one cultivar."
+tuned,right,The field has 8 rows and 8 columns. We compare 8 varieties.
+tuned,right,"The trial uses 5 blocks. Each block has 3 strips and each strip has 4 plots. Tillage (plough, disc, none) is applied to strips. Cover crop: rye, clover, vetch, bare. Each plot receives one cover crop."
+tuned,right,"There are 12 pens with 5 pigs per pen. Diet (low, medium, high protein) is fed to whole pens."
+tuned,right,"We use 4 ovens. Each oven has 3 trays. Baking temperature is either 180, 200 or 220 C. Baking temperature is set per oven. We compare 3 recipes. Each tray gets one recipe."
+tuned,right,Our experiment has 6 replicates of 5 plots. We study 5 herbicide doses. The herbicide dose is sprayed on single plots.
+tuned,right,There are 3 fields with 2 blocks per field. Each block contains 8 plots. We evaluate 8 genotypes. Genotypes are allocated to plots at random.
+tuned,right,"Light (LED, sodium) can only be changed between compartments. There are 6 compartments. Each compartment has 2 tables and each table has 6 trays. CO2 (400, 800 ppm) is controlled per compartment. Substrate (peat, coir, bark) is assigned to trays."
+tuned,right,We compare 7 varieties in 7 blocks of 3 plots.
+tuned,right,Each of the pots gets one inoculum. We test 4 inoculum types. There are 8 trays. Each tray has 4 pots. We weigh 2 roots per pot.
+tuned,right,"Twelve cows are kept in 4 barns. Feed (hay, silage) is given to whole barns. The aim is to compare milk yield."
+tuned,right,Five maize hybrids are grown in 4 blocks. Each block has 5 plots.
+tuned,right,"The experiment is laid out in 6 blocks with 2 main plots each. Every main plot is divided into 4 subplots. Irrigation (rainfed, irrigated) is applied to main plots. Four seed rates are compared on the subplots."
+tuned,right,"We have 8 climate cabinets. Humidity (60, 80 %) is regulated per cabinet. In every cabinet stand 10 plants. Each plant is inoculated with one of 5 isolates."
+tuned,right,Three fungicides and an untreated control are tested. There are 5 orchards. Each orchard has 4 trees. Each tree receives one fungicide.
+tuned,right,"There are 10 aquaria. Each aquarium holds 6 fish. Salinity: 5, 10 ppt. Salinity can only be set for a whole aquarium."
+tuned,right,Forty plots are arranged in 5 blocks. We compare 8 wheat varieties.
+tuned,right,"Mulch (straw, film, none) and spacing (narrow, wide) are assigned to plots. The trial has 4 blocks of 6 plots."
+tuned,right,"Temperature is changed only between incubators. We own 4 incubators. Temperature (25, 30, 35, 40 C). Each incubator contains 3 shelves with 6 dishes each. We test 6 strains. Strains are randomised to dishes."
+tuned,right,We study 2 pruning systems and 3 rootstocks. The orchard has 6 rows and 6 columns.
+tuned,right,"There are 6 rooms with 4 cages per room. Each cage houses 5 mice. The drug is given to individual mice. Drug: placebo, low, high."
+tuned,right,The trial uses 3 farms. On each farm there are 4 blocks with 5 plots. We compare 5 lime rates. Lime is spread on plots.
+tuned,right,"Nitrogen (0, 60, 120) is applied per strip, while cultivar (A, B, C, D) is sown on plots. There are 4 blocks. Each block has 3 strips. Each strip has 4 plots."
+tuned,right,"We raise seedlings of 9 families in 9 trays, 6 seedlings per tray."
+tuned,right,Two hives stand in each of 8 meadows. Half of the meadows are sprayed with a pesticide.
+tuned,right,"Shade (none, 30 %, 60 %) is given by nets. Each net covers 2 beds. There are 12 nets. We compare 2 ferns. Ferns are planted in beds."
+tuned,right,"There are 6 benches. On every bench we place 8 pots. Water regime (dry, wet) is controlled for benches and soil (sand, loam) is assigned to pots."
+tuned,asks,"The experiment was laid out as a split plot with four blocks. Main plots received either conventional or reduced tillage. Each main plot contained five subplots, to which five cover crop mixtures were assigned."
+tuned,asks,Seeds of 10 accessions were sown in trays. We used 5 trays with 40 cells each. Accessions were randomised to cells.
+tuned,right,"Our greenhouse has 3 bays. Every bay contains 2 benches, and each bench carries 12 pots. Heating is switched per bay (18 C, 22 C, 26 C). We test 4 biostimulants on the pots."
+tuned,right,"In total there will be 48 rats, housed in 12 cages. All rats in a cage eat the same diet. Diets: control, high fat, high sugar."
+tuned,right,"We plan a trial at 6 sites. At each site, 20 wheat lines are grown in 2 replicates of 20 plots."
+tuned,right,"Each participant tastes 3 coffees. There are 30 participants. The coffees differ in roast (light, medium, dark)."
+tuned,asks,"Three levels of drought are imposed on whole greenhouse compartments; we have nine compartments. Within a compartment, 8 tomato genotypes are planted, one pot each."
+tuned,right,"Bread is baked in 6 batches. From every batch we bake 4 loaves. The enzyme dose (0, 10, 20, 40 ppm) differs between loaves."
+tuned,right,"We have two factors: sowing date (early, late) and seed treatment (yes, no). There are 5 blocks. Sowing date is fixed for a strip of the block, and each block has two strips. Seed treatment is assigned to the 4 plots of a strip."
+tuned,right,"A lab compares 5 extraction kits. Sixty soil samples are processed on 4 days, 15 samples a day."
+tuned,right,"Fertiliser (NPK, compost) will be broadcast on 10 large plots. Each large plot holds 6 small plots, which are planted with 6 potato cultivars."
+tuned,asks,There are 16 pens. Eight pens get straw bedding and eight get sawdust. Each pen houses 10 broilers.
+tuned,right,Pots are placed in a grid of 6 rows and 8 columns. Four mycorrhiza strains and 2 phosphorus levels are combined.
+tuned,right,"We study the effect of music (none, classical, pop) on milk yield. Music can only be played for a whole barn. We have 9 barns with 25 cows."
+tuned,right,Leaves are sampled from 3 plants per plot. The plots are 4 per block and there are 5 blocks. We compare 4 lines.
+tuned,asks,12 fields were available. In each field we marked 4 plots. Two of the plots were mown and two were grazed.
+tuned,asks,"Water is supplied at 40, 70 or 100 % of demand to groups of 3 columns. The columns stand in 12 groups. Every column is planted with one of 3 grasses."
+tuned,right,"We use 5 incubators, each set to one temperature (15, 20, 25, 30, 35 C). In each incubator there are 8 dishes."
+last,right,Eight sheep paddocks were available. Three of these... were not used. We compare 2 grazing intensities. Each paddock is given one grazing intensity.
+last,right,The study has 7 schools with 3 classes each. Two teaching methods are compared. The teaching method is assigned to whole schools.
+last,right,"Tomato seedlings grow on 8 tables. Each table has 12 seedlings. The LED spectrum (red, blue, white, mixed) is the same for a whole table. Two biostimulants are applied to single seedlings."
+last,asks,"The field trial has 4 blocks. Every block is split into 3 whole plots for tillage, and every whole plot into 6 subplots for varieties. Tillage: none, shallow, deep. We test 6 varieties."
+last,right,"Steel coupons are cut from 5 plates, 8 coupons per plate. Coating (A, B, C, D) is randomised to coupons."
+last,asks,"There are 3 growth rooms with 4 racks per room. A rack holds 9 pots. The CO2 level (ambient, elevated) is controlled for the racks. Nine soils are allocated to the pots."
+last,right,"We vary baking time (20, 30 min) and oven humidity (dry, steam). Oven humidity is set for the whole oven. We have 6 ovens and bake 4 loaves in each oven. Baking time is assigned to single loaves."
+last,right,"Patients come from 10 hospitals, 20 patients per hospital. Each patient receives one of 2 drugs."
+last,right,36 trees stand in 6 rows and 6 columns. We compare 6 rootstocks.
+last,asks,"We grow lettuce in 4 greenhouses. In each greenhouse are 3 gutters, and in each gutter 10 plants. The nutrient solution (full, half) is mixed per gutter."
+last,asks,Two sowing densities and three nitrogen rates are combined on 24 plots. The plots are grouped into 4 blocks.
+last,asks,"Calves are kept in pairs in 14 pens. Milk replacer (standard, enriched) is fed per pen."

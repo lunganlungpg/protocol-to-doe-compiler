@@ -1,0 +1,4 @@
+protocol,severity,finding,units_needed
+split_plot,note,"the replicates of irrigation are benches, not pots",2 x greenhouse
+chambers,error,"temperature cannot be tested: it is confounded with growth chambers, and no degrees of freedom are left between growth chambers. More pots do not help",7 x growth chamber
+chambers,note,"the replicates of temperature are growth chambers, not pots",7 x growth chamber

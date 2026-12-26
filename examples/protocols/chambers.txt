@@ -1,0 +1,2 @@
+Temperature (18, 26 C) is set per growth chamber. There are 2 growth chambers.
+Each growth chamber holds 20 pots. We compare 4 varieties. Each pot gets one variety.

@@ -1,0 +1,19 @@
+I read:
+  2 growth chambers
+  20 pots in each growth chamber
+  temperature with 2 levels (18 C, 26 C), assigned to growth chambers
+  variety with 4 levels (variety 1, variety 2, variety 3, variety 4), assigned to pots
+Skeleton analysis of variance:
+  growth chamber                      1
+      temperature                     1
+      residual                        0
+  pot                                38
+      variety                         3
+      temperature:variety             3
+      residual                       32
+Model:
+  y ~ temperature * variety + (1 | growth_chamber)
+  aov(y ~ temperature * variety + Error(growth_chamber))
+Findings:
+  error: temperature cannot be tested: it is confounded with growth chambers, and no degrees of freedom are left between growth chambers. More pots do not help
+  note: the replicates of temperature are growth chambers, not pots
