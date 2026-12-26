@@ -163,3 +163,51 @@ def test_outputs(tmp_path, capsys):
     assert P.main([str(f)]) == 1
     f.write_text("Hello there.")
     assert P.main([str(f)]) == 2
+
+
+@pytest.mark.parametrize(
+    "text,units,treatments",
+    [
+        (  # was read as a treatment "c" with 30 levels
+            "We use 3 growth chambers. Temperature is set to 20, 25 or 30 °C, one per chamber. "
+            "Each chamber holds 10 trays with 5 seedlings each.",
+            {"growth chamber": (3, None), "tray": (10, "growth chamber"), "seedling": (5, "tray")},
+            {"temperature": (["20 °C", "25 °C", "30 °C"], "growth chamber")},
+        ),
+        (  # was read as 200 plants, and the names of the fertilisers were lost
+            "We have 1,200 plants in 12 plots. We compare 3 fertilisers: N, P and K. "
+            "Each plot receives one fertiliser.",
+            {"plot": (12, None), "plant": (100, "plot")},
+            {"fertiliser": (["N", "P", "K"], "plot")},
+        ),
+        (
+            "Four blocks are divided into 3 main plots, and each main plot into 4 subplots. "
+            "Irrigation (3 levels) is applied to main plots. Four varieties are sown in subplots.",
+            {"block": (4, None), "main plot": (3, "block"), "subplot": (4, "main plot")},
+            {
+                "irrigation": ([f"irrigation {i}" for i in (1, 2, 3)], "main plot"),
+                "variety": ([f"variety {i}" for i in (1, 2, 3, 4)], "subplot"),
+            },
+        ),
+    ],
+)
+def test_measurements_lists_and_large_numbers(text, units, treatments):
+    p = P.read(text)
+    assert {n: (u.count, u.within) for n, u in p.units.items()} == units
+    assert {n: (t.levels, t.unit) for n, t in p.treatments.items()} == treatments
+    assert not p.questions
+
+
+def test_groups_of_animals_raise_a_question():
+    p = P.read(
+        "30 mice are divided into 3 groups of 10. Each group gets a different dose: 0, 5 or 10 mg."
+    )
+    assert (p.units["mouse"].count, p.units["mouse"].within) == (10, "group")
+    assert p.treatments["dose"].levels == ["0 mg", "5 mg", "10 mg"]
+    assert any("kept together" in q for q in p.questions)
+
+
+def test_measurements_are_not_amounts():
+    p = P.read("There are 4 blocks with 6 plots of 10 m2 each. We compare 6 varieties at 80 kg/ha.")
+    assert {n: u.count for n, u in p.units.items()} == {"block": 4, "plot": 6}
+    assert list(p.treatments) == ["variety"]
