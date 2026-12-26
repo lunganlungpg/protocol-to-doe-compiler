@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protocol-to-doe-compiler"
+version = "0.1.0"
+description = "From a written protocol to a verified design"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Lunganlung P. G." }]
+license = "MIT"
+keywords = ["experimental design", "Hasse diagram", "mixed models", "confounding", "randomisation", "domain-specific language"]
+dependencies = ["numpy>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff==0.17.8", "matplotlib>=3.9"]
+
+[project.urls]
+Homepage = "https://lunganlungpg.github.io/protocol-to-doe-compiler/"
+Source = "https://github.com/lunganlungpg/protocol-to-doe-compiler"
+
+[project.scripts]
+doe-compile = "protodoe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["results", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+ignore = ["B905", "E501", "E741"]
