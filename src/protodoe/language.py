@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass, field
 
 UNITS = set(
-    "block replicate rep plot subplot strip bed row column field farm site location orchard tree "
+    "block replicate replication rep plot subplot strip bed row column field farm site location orchard tree "
     "plant seedling pot tray bench table shelf rack greenhouse house glasshouse compartment "
     "chamber cabinet incubator oven room cage pen barn stable tank aquarium pond fish pig cow "
     "sheep hen chick mouse rat animal calf litter leaf root fruit dish plate well flask bottle "
@@ -60,6 +60,12 @@ TEST = set(
 )
 MEASURE = set("measure measured harvest harvested weigh weighed sample sampled score scored "
               "record recorded pick picked cut".split())  # fmt: skip
+# numbers with these are measurements ("30 °C", "plots of 10 m2"), not amounts of something
+MEASURED = (
+    r"(?<![\w.])\d+(?:\.\d+)?\s*(?:°\s*[cf]?|degrees?(?:\s+(?:celsius|c))?|%|percent|per cent|ppm|ppb|lux|"
+    r"(?:[munµ]?(?:g|mol|l|m)|kg|cm|km|dm|ha|t|c|h|hours?|min|minutes?)(?:2|3|²|³)?)(?![\w-])"
+    r"(?:\s*/\s*\w+)?"
+)
 SMALL = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = dict(
     zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20, 100, 10))
@@ -170,12 +176,13 @@ def value(token: str) -> int | None:
 
 
 def sentences(text: str) -> list[str]:
-    text = re.sub(r"\s+", " ", text.strip())
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", re.sub(r"\s+", " ", text.strip()))  # 1,200 plants
     return [s.strip(" .") for s in re.split(r"(?<=[.;!?])\s+|\s*;\s*", text) if s.strip(" .;")]
 
 
 def tokens(sentence: str) -> list[str]:
-    return re.findall(r"[a-z0-9][a-z0-9-]*|[,:%]", re.sub(r"\([^)]*\)", " ", sentence.lower()))
+    s = re.sub(r"\([^)]*\)", " ", sentence.lower())
+    return re.findall(r"[a-z0-9][a-z0-9-]*|[,:%]", re.sub(MEASURED, " ", s))
 
 
 def is_unit(noun: str) -> bool:
@@ -387,6 +394,12 @@ def _levels(p: Protocol, sentence: str) -> str:
                 rest = rest.replace(listed, " ")
 
     for m in re.finditer(r"([^().,;:]+)\(([^)]+)\)", sentence):
+        if n := re.fullmatch(r"\s*(\S+) levels?\s*", m[2].lower()):  # irrigation (3 levels)
+            noun = scaled(singular(re.findall(r"[a-z][a-z0-9-]*", m[1].lower())[-1]))
+            if value(n[1]) and not is_unit(noun) and noun not in STOP:
+                levels = [f"{noun} {i + 1}" for i in range(value(n[1]))]
+                p.treatments.setdefault(noun, Treatment(noun, levels))
+            continue
         add(m[1], m[2])
     if m := re.fullmatch(
         r"([^().,;]+?) (?:received?|gets?|is given|are given) either ([a-z -]+?) or ([a-z-]+) ([a-z -]+)",
@@ -400,12 +413,36 @@ def _levels(p: Protocol, sentence: str) -> str:
         return ""
     if (m := re.fullmatch(r"([^:().,]+): ([^()]+,[^()]+)", sentence)) and len(m[1].split()) < 4:
         add(m[1], m[2], title=True)
+    elif (m := re.fullmatch(r"([^:()]+): ([^():]+)", sentence)) and (noun := _listed(m[1], m[2])):
+        p.treatments[noun] = Treatment(noun, _values(m[2]))
+        rest = rest.replace(m[2], " ")
+    elif m := re.fullmatch(
+        r"([^:().,]+?) (?:is|are|was|were) (?:set|kept|held|fixed) (?:to|at) ([^()]+?)"
+        r"(?:,? (?:one|each|with|per|in|on|for)\b.*)?",
+        sentence,
+    ):
+        if all(re.match(r"-?\d", x) for x in _values(m[2])):
+            add(m[1], m[2])
     elif m := re.fullmatch(
         r"([^:().,]+?) (?:at|is either|has the levels|with the levels) ([^()]+)", sentence
     ):
         if not GIVE & set(tokens(m[2])):
             add(m[1], m[2])
     return rest
+
+
+def _listed(before: str, after: str) -> str | None:
+    """The treatment in "we compare 3 fertilisers: N, P and K" or "a different dose: 0, 5 or 10 mg"."""
+    words = re.findall(r"[a-z0-9][a-z0-9-]*", before.lower())
+    noun: list[str] = []
+    while words and value(words[-1]) is None and words[-1] not in STOP | {"different", "following"}:
+        noun.insert(0, words.pop())
+    number, levels = value(words[-1]) if words else None, _values(after)
+    if not noun or len(noun) > 3 or len(levels) < 2 or is_unit(singular(noun[-1])):
+        return None
+    name = singular(" ".join(noun))
+    known_word = name.split()[-1] in TREATMENTS | set(SCALE)
+    return scaled(name) if number == len(levels) or (number is None and known_word) else None
 
 
 def _structure(p: Protocol, sentence: str, totals: dict) -> bool:
@@ -472,10 +509,19 @@ def _structure(p: Protocol, sentence: str, totals: dict) -> bool:
             totals[unit(m.noun)] = m.number
     for a, b in zip(here, here[1:]):
         gap = [w for w in t[a.end : b.start] if w not in ("the", "a", ",")]
+        if b.noun == "group" and a.kind == b.kind == "amount" and {"divided", "split"} & set(gap):
+            # "30 mice are divided into 3 groups": the mice are in the groups
+            nest(a.noun, 0, b.noun)
+            totals[unit(a.noun)], totals[unit(b.noun)] = a.number, b.number
+            p.warnings.append(
+                f"are the {plural(a.noun)} of a group kept together? If a group is only a name for "
+                f"{plural(a.noun)} with the same treatment, leave it out and write: each {a.noun} gets ..."
+            )
+            continue
         hold, place = bool(HOLD & set(gap)) or gap == ["of"], bool(PLACE & set(gap))
         if a.kind == "each" and b.kind == "amount":
             before = t[a.start - 1] if a.start else ""
-            if hold or before in PLACE or not (place or "and" in gap):
+            if hold or gap == ["into"] or before in PLACE or not (place or "and" in gap):
                 nest(b.noun, b.number, a.noun)
         elif a.kind == "amount" and b.kind == "each" and "and" not in gap:
             nest(a.noun, a.number, b.noun)
